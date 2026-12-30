@@ -1,0 +1,16 @@
+:root{--p:#e6127a;--bg:#fff0f7;--c:#fff;--f:#3a1035}
+.dark{--bg:#1d0b18;--c:#321529;--f:#ffe6f3}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--f);padding-bottom:80px}
+header{position:sticky;top:0;z-index:2;background:var(--p);color:#fff;display:flex;gap:10px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}header img{width:40px}h1{font-size:18px;margin:0}
+main{max-width:760px;margin:auto;padding:14px}h2{color:var(--p);margin:4px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.tile,.card,.row{background:var(--c);color:var(--f);border:1px solid #e6127a33;border-radius:16px;padding:12px;margin-bottom:8px}
+.tile{font:700 14px system-ui;cursor:pointer;margin:0}.tile b{display:block;font-size:36px}
+button,input,select{font:inherit;border-radius:12px;border:1px solid #e6127a66;padding:9px 12px;background:var(--c);color:var(--f);max-width:100%}
+button{cursor:pointer}button.go{background:var(--p);color:#fff;border:0;font-weight:700}
+.bar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.row{display:flex;gap:10px;align-items:center}.row span{flex:1;min-width:0;overflow-wrap:anywhere}.row small{display:block;opacity:.7}
+progress{width:100%;accent-color:var(--p)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--c);padding-bottom:env(safe-area-inset-bottom)}nav button{flex:1;border:0;border-radius:0;font-size:12px}nav .on{color:var(--p);font-weight:700}
+#t{position:fixed;bottom:90px;left:12px;right:12px;background:#3a1035;color:#fff;border-radius:12px;padding:12px;display:none;z-index:3}
+.hero{display:flex;gap:12px;align-items:center;margin-bottom:12px}.hero img{width:45%;max-width:220px}.hero p{background:var(--c);border-radius:20px;padding:14px;font-weight:800;color:var(--p)}.tile b{filter:drop-shadow(0 3px 0 #e6127a44)}
+header{border-radius:0 0 20px 20px}.tile:nth-child(6n+1) b{background:#1e88ff}.tile:nth-child(6n+2) b{background:#22b14c}.tile:nth-child(6n+3) b{background:#8b3ddb}.tile:nth-child(6n+4) b{background:#ff9800}.tile:nth-child(6n+5) b{background:#e6127a}.tile:nth-child(6n) b{background:#10a9bd}.tile b{width:64px;height:64px;line-height:64px;font-size:32px;border-radius:18px;margin:0 auto 6px}
