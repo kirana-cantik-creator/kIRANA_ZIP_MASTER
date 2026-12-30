@@ -1,0 +1,51 @@
+name: Ekstrak ZIP ke root
+on:
+  push:
+    paths: ['*.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: extract-zip
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ekstrak
+        run: |
+          python3 - <<'PY'
+          import glob, os, shutil, sys, tempfile, zipfile
+          zips = sorted(glob.glob('*.zip'), key=str.lower)
+          if not zips: sys.exit('Tidak ada file ZIP di root.')
+          for name in zips:
+              with zipfile.ZipFile(name) as z, tempfile.TemporaryDirectory() as tmp:
+                  if len(z.infolist()) > 5000 or sum(i.file_size for i in z.infolist()) > 500_000_000:
+                      sys.exit(name + ': isi terlalu besar')
+                  z.extractall(tmp)
+                  src, top = tmp, os.listdir(tmp)
+                  if len(top) == 1:
+                      sub = os.path.join(tmp, top[0])
+                      if any(os.path.exists(os.path.join(sub, f)) for f in ('index.html', 'README.md')):
+                          src = sub
+                  for base, dirs, files in os.walk(src):
+                      rel = os.path.relpath(base, src)
+                      if rel == '.': dirs[:] = [d for d in dirs if d != '.git']
+                      if rel == '.github': dirs[:] = [d for d in dirs if d != 'workflows']
+                      os.makedirs(rel, exist_ok=True)
+                      for f in files:
+                          shutil.copyfile(os.path.join(base, f), os.path.join(rel, f))
+              os.remove(name)
+              print('Selesai:', name)
+          PY
+      - name: Commit dan publikasikan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m "Ekstrak ZIP ke root"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "Pages belum aktif atau memakai sumber lain"
